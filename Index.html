@@ -13,7 +13,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
 <link rel="apple-touch-icon" href="icone-180.png">
 <style>
-  /* Casca instalável: abre o app do Apps Script em tela cheia, com a cara da LAMINIL */
   html,body{margin:0;height:100%;background:#F6A523;overflow:hidden}
   #app{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#F6A523}
   #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#F6A523;transition:opacity .3s;z-index:2;font:500 15px system-ui,sans-serif;color:#231F20}
@@ -36,15 +35,11 @@
 </div>
 <iframe id="app" title="Controle de Estoque" allow="clipboard-write"></iframe>
 <script>
-  // Endereço do app publicado no Apps Script (Implantar › Gerenciar implantações › URL do app da Web).
-  // Ao publicar NOVA VERSÃO na mesma implantação, o endereço não muda e nada precisa ser alterado aqui.
   const APP_URL = 'https://script.google.com/macros/s/AKfycbxyNlrACaOu-2JHax79_T5K1rwZL26bD95CieTTUJgV9hDNBFb32Z_WIdJTSemqYiO1ow/exec';
-
   const f = document.getElementById('app'), s = document.getElementById('splash');
   const t = setTimeout(() => { document.getElementById('erro').style.display = 'block'; }, 20000);
   f.addEventListener('load', () => { clearTimeout(t); s.classList.add('out'); });
   f.src = APP_URL + location.hash;
-
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
