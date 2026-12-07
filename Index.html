@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estoque · LAMINIL</title>
+<meta name="theme-color" content="#F6A523">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Estoque">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<style>
+  /* Casca instalável: abre o app do Apps Script em tela cheia, com a cara da LAMINIL */
+  html,body{margin:0;height:100%;background:#F6A523;overflow:hidden}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#F6A523}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#F6A523;transition:opacity .3s;z-index:2;font:500 15px system-ui,sans-serif;color:#231F20}
+  #splash img{width:min(70vw,320px);height:auto}
+  #splash.out{opacity:0;pointer-events:none}
+  .bar{width:140px;height:4px;border-radius:4px;background:rgba(35,31,32,.2);overflow:hidden}
+  .bar i{display:block;width:40%;height:100%;background:#231F20;animation:go 1.1s ease-in-out infinite}
+  @keyframes go{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+  #erro{display:none;text-align:center;padding:0 24px}
+  #erro a{color:#231F20;font-weight:700}
+  @media (prefers-reduced-motion:reduce){.bar i{animation:none}}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="logo.svg" alt="LAMINIL – Tudo para marcenaria">
+  <div class="bar"><i></i></div>
+  <div>Carregando controle de estoque…</div>
+  <div id="erro">Demorou para abrir. Verifique a internet e <a href="" onclick="location.reload();return false">tente de novo</a>.</div>
+</div>
+<iframe id="app" title="Controle de Estoque" allow="clipboard-write"></iframe>
+<script>
+  // Endereço do app publicado no Apps Script (Implantar › Gerenciar implantações › URL do app da Web).
+  // Ao publicar NOVA VERSÃO na mesma implantação, o endereço não muda e nada precisa ser alterado aqui.
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbxyNlrACaOu-2JHax79_T5K1rwZL26bD95CieTTUJgV9hDNBFb32Z_WIdJTSemqYiO1ow/exec';
+
+  const f = document.getElementById('app'), s = document.getElementById('splash');
+  const t = setTimeout(() => { document.getElementById('erro').style.display = 'block'; }, 20000);
+  f.addEventListener('load', () => { clearTimeout(t); s.classList.add('out'); });
+  f.src = APP_URL + location.hash;
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
